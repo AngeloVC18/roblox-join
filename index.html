@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abriendo servidor de Roblox...</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 16px;
+    }
+    .card {
+      max-width: 460px;
+      width: 100%;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    h1 { font-size: 1.25rem; margin: 0 0 10px; }
+    p { color: #cbd5e1; font-size: 0.95rem; line-height: 1.5; margin: 0 0 16px; }
+    .btn {
+      display: inline-block;
+      background: #22c55e;
+      color: #052e16;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 11px 18px;
+      border-radius: 10px;
+      margin: 6px;
+    }
+    .btn.secondary {
+      background: #334155;
+      color: #f8fafc;
+    }
+    code {
+      display: block;
+      background: #0f172a;
+      color: #93c5fd;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      word-break: break-all;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1 id="title">Abriendo servidor exacto en Roblox...</h1>
+    <p id="desc">Si tu navegador pide permiso para abrir Roblox, acepta el aviso. Si el servidor se llenó o cerró, Roblox te llevará a un servidor normal.</p>
+    <div id="actions"></div>
+    <code id="info"></code>
+  </div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const placeId = params.get('placeId') || '';
+    const jobId = params.get('gameInstanceId') || params.get('jobId') || '';
+    const validPlace = /^\d+$/.test(placeId);
+    const validJob = /^[0-9a-fA-F-]{8,64}$/.test(jobId);
+
+    if (!validPlace) {
+      document.getElementById('title').textContent = 'Enlace inválido';
+      document.getElementById('desc').textContent = 'Falta un placeId válido en la URL.';
+    } else {
+      const deepLink = validJob
+        ? `roblox://experiences/start?placeId=${placeId}&gameInstanceId=${jobId}`
+        : `roblox://experiences/start?placeId=${placeId}`;
+      const webUrl = `https://www.roblox.com/games/${placeId}`;
+
+      const actions = document.getElementById('actions');
+      const openBtn = document.createElement('a');
+      openBtn.className = 'btn';
+      openBtn.href = deepLink;
+      openBtn.textContent = 'Abrir Roblox ahora';
+
+      const webBtn = document.createElement('a');
+      webBtn.className = 'btn secondary';
+      webBtn.href = webUrl;
+      webBtn.textContent = 'Ver experiencia';
+
+      actions.appendChild(openBtn);
+      actions.appendChild(webBtn);
+
+      document.getElementById('info').textContent = validJob
+        ? `Place ID: ${placeId} | Job ID: ${jobId}`
+        : `Place ID: ${placeId}`;
+
+      window.location.href = deepLink;
+    }
+  </script>
+</body>
+</html>
